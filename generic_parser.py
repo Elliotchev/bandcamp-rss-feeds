@@ -183,14 +183,12 @@ def runPost(user, fanID, parserName, urlPostfix, tokenPostfix, field, subfields)
     jsondata = []
     try:
         postResponse = requests.post(f"{const._bandcampCollectionAPI}/{urlPostfix}", f"{{\"fan_id\":{fanID},\"older_than_token\":\"9999999999:9999999999{tokenPostfix}\",\"count\":1000000}}")
+        print(f"{prefix} API response keys: {list(postResponse.json().keys())}")
         jsondata = postResponse.json()[field]
-    except:
-        time.sleep(30)
-        try:
-            postResponse = requests.post(f"{const._bandcampCollectionAPI}/{urlPostfix}", f"{{\"fan_id\":{fanID},\"older_than_token\":\"9999999999:9999999999{tokenPostfix}\",\"count\":1000000}}")
-            jsondata = postResponse.json()[field]
-        except:
-            print(f"{prefix} Could not post for {field} > {subfield}")
+    except Exception as e:
+        print(f"{prefix} Could not post for {field}. Error: {e}")
+        print(f"{prefix} Full response: {postResponse.text[:500]}")
+        return
     links = []
     for data in jsondata:
         drilldown = data
